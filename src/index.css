@@ -1,0 +1,390 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+/* Configuração do tema escuro */
+@custom-variant dark (&:where(.dark, .dark *, .theme-dark, .theme-dark *));
+
+/* Integração dos tokens MAKE com Tailwind CSS v4 */
+@theme inline {
+  /* Tipografia */
+  --font-sans: var(--make-font-sans);
+  --font-mono: var(--make-font-mono);
+
+  /* Superfícies */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Card */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* Popover */
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Primary */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Tertiary */
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+
+  /* Muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Destructive */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Success */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  /* Warning */
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  /* Info */
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  /* Bordas, campos e foco */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Identidade visual MAKE */
+  --color-brand-yellow: var(--make-brand-yellow);
+  --color-brand-black: var(--make-brand-black);
+  --color-brand-gray: var(--make-brand-gray);
+
+  /* Border radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Sombras */
+  --shadow-sm: var(--make-shadow-sm);
+  --shadow-md: var(--make-shadow-md);
+}
+
+@layer base {
+  /* Tema claro — tokens canônicos MAKE.
+     Cores em HSL completo para visualização no VS Code. */
+  :root,
+  .theme-light {
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(0 0% 7%);
+
+    --card: hsl(0 0% 98%);
+    --card-foreground: hsl(0 0% 7%);
+
+    --popover: hsl(0 0% 98%);
+    --popover-foreground: hsl(0 0% 7%);
+
+    --primary: hsl(47.52 100% 50.9803921569%);
+    --primary-foreground: hsl(0 0% 0%);
+
+    --secondary: hsl(0 0% 96%);
+    --secondary-foreground: hsl(0 0% 7%);
+
+    --tertiary: hsl(12, 94%, 57%);
+
+    --muted: hsl(0 0% 96%);
+    --muted-foreground: hsl(0 0% 34%);
+
+    /* Extensão do DS pessoal — accent azul. */
+    --accent: hsl(229 62% 52%);
+    --accent-foreground: hsl(0 0% 100%);
+
+    --destructive: hsl(0 75% 45%);
+    --destructive-foreground: hsl(0 0% 98%);
+
+    --success: hsl(142 71% 40%);
+    --success-foreground: hsl(0 0% 0%);
+
+    --warning: hsl(38 92% 45%);
+    --warning-foreground: hsl(0 0% 0%);
+
+    --info: hsl(189 94% 43%);
+    --info-foreground: hsl(0 0% 0%);
+
+    --border: hsl(0 0% 84%);
+
+    /* Borda de campo — controlBorder MAKE. */
+    --input: hsl(0 0% 54%);
+
+    /* Foco preto no tema claro. */
+    --ring: hsl(0 0% 0%);
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar: hsl(0 0% 100%);
+    --sidebar-foreground: hsl(0 0% 7%);
+    --sidebar-primary: hsl(47.52 100% 50.9803921569%);
+    --sidebar-primary-foreground: hsl(0 0% 0%);
+    --sidebar-accent: hsl(0 0% 96%);
+    --sidebar-accent-foreground: hsl(0 0% 7%);
+    --sidebar-border: hsl(0 0% 84%);
+    --sidebar-ring: hsl(0 0% 0%);
+
+    /* Identidade visual MAKE */
+    --make-brand-yellow: hsl(47.52 100% 50.9803921569%);
+    --make-brand-black: hsl(0 0% 0%);
+    --make-brand-gray: hsl(0 0% 60%);
+
+    /* Superfícies */
+    --make-color-background: hsl(0 0% 100%);
+    --make-color-surface: hsl(0 0% 98%);
+    --make-color-surface-subtle: hsl(0 0% 96%);
+
+    /* Bordas */
+    --make-color-border: hsl(0 0% 84%);
+    --make-color-control-border: hsl(0 0% 54%);
+
+    /* Textos */
+    --make-color-foreground: hsl(0 0% 7%);
+    --make-color-foreground-muted: hsl(0 0% 34%);
+
+    /* Cores primárias */
+    --make-color-primary: hsl(47.52 100% 50.9803921569%);
+    --make-color-primary-foreground: hsl(0 0% 0%);
+    --make-color-focus: hsl(0 0% 0%);
+
+    /* Cores semânticas */
+    --make-color-success: hsl(142 71% 40%);
+    --make-color-success-foreground: hsl(0 0% 0%);
+
+    --make-color-warning: hsl(38 92% 45%);
+    --make-color-warning-foreground: hsl(0 0% 0%);
+
+    --make-color-danger: hsl(0 75% 45%);
+    --make-color-danger-foreground: hsl(0 0% 98%);
+
+    --make-color-info: hsl(189 94% 43%);
+    --make-color-info-foreground: hsl(0 0% 0%);
+
+    /* Tipografia */
+    --make-font-sans: "Roboto Variable", ui-sans-serif, system-ui, sans-serif;
+    --make-font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --make-font-size-base: 16px;
+
+    /* Border radius */
+    --make-radius-sm: 4px;
+    --make-radius-md: 6px;
+    --make-radius-lg: 8px;
+
+    /* Sombras */
+    --make-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.08);
+    --make-shadow-md: 0 8px 24px hsl(0 0% 0% / 0.18);
+
+    /* Animações */
+    --make-motion-fast: 120ms;
+    --make-motion-standard: 200ms;
+  }
+
+  /* Tema escuro — tokens MAKE. */
+  .dark,
+  .theme-dark {
+    --background: hsl(0 0% 7%);
+    --foreground: hsl(0 0% 94%);
+
+    --card: hsl(0 0% 10%);
+    --card-foreground: hsl(0 0% 94%);
+
+    --popover: hsl(0 0% 10%);
+    --popover-foreground: hsl(0 0% 94%);
+
+    --primary: hsl(47.52 100% 50.9803921569%);
+    --primary-foreground: hsl(0 0% 0%);
+
+    --secondary: hsl(0 0% 14%);
+    --secondary-foreground: hsl(0 0% 94%);
+
+     --tertiary: hsl(12, 94%, 57%);
+
+    --muted: hsl(0 0% 14%);
+    --muted-foreground: hsl(0 0% 70%);
+
+    --accent: hsl(229 62% 52%);
+    --accent-foreground: hsl(0 0% 100%);
+
+    --destructive: hsl(0 84% 60%);
+    --destructive-foreground: hsl(0 0% 0%);
+
+    --success: hsl(142 71% 45%);
+    --success-foreground: hsl(0 0% 0%);
+
+    --warning: hsl(38 92% 50%);
+    --warning-foreground: hsl(0 0% 0%);
+
+    --info: hsl(189 94% 43%);
+    --info-foreground: hsl(0 0% 0%);
+
+    --border: hsl(0 0% 26%);
+    --input: hsl(0 0% 48%);
+
+    /* Foco amarelo no tema escuro. */
+    --ring: hsl(47.52 100% 50.9803921569%);
+
+    /* Sidebar */
+    --sidebar: hsl(0 0% 10%);
+    --sidebar-foreground: hsl(0 0% 94%);
+    --sidebar-primary: hsl(47.52 100% 50.9803921569%);
+    --sidebar-primary-foreground: hsl(0 0% 0%);
+    --sidebar-accent: hsl(0 0% 14%);
+    --sidebar-accent-foreground: hsl(0 0% 94%);
+    --sidebar-border: hsl(0 0% 26%);
+    --sidebar-ring: hsl(47.52 100% 50.9803921569%);
+
+    /* Identidade visual MAKE */
+    --make-brand-yellow: hsl(47.52 100% 50.9803921569%);
+    --make-brand-black: hsl(0 0% 0%);
+    --make-brand-gray: hsl(0 0% 60%);
+
+    /* Superfícies */
+    --make-color-background: hsl(0 0% 7%);
+    --make-color-surface: hsl(0 0% 10%);
+    --make-color-surface-subtle: hsl(0 0% 14%);
+
+    /* Bordas */
+    --make-color-border: hsl(0 0% 26%);
+    --make-color-control-border: hsl(0 0% 48%);
+
+    /* Textos */
+    --make-color-foreground: hsl(0 0% 94%);
+    --make-color-foreground-muted: hsl(0 0% 70%);
+
+    /* Cores primárias */
+    --make-color-primary: hsl(47.52 100% 50.9803921569%);
+    --make-color-primary-foreground: hsl(0 0% 0%);
+    --make-color-focus: hsl(47.52 100% 50.9803921569%);
+
+    /* Cores semânticas */
+    --make-color-success: hsl(142 71% 45%);
+    --make-color-success-foreground: hsl(0 0% 0%);
+
+    --make-color-warning: hsl(38 92% 50%);
+    --make-color-warning-foreground: hsl(0 0% 0%);
+
+    --make-color-danger: hsl(0 84% 60%);
+    --make-color-danger-foreground: hsl(0 0% 0%);
+
+    --make-color-info: hsl(189 94% 43%);
+    --make-color-info-foreground: hsl(0 0% 0%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--make-font-sans);
+    font-size: var(--make-font-size-base);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+@layer base {
+  /* Rolagem suave e scrollbar do design system. */
+  html {
+    scroll-behavior: smooth;
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in srgb,
+        var(--muted-foreground) 35%,
+        transparent
+      )
+      transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Chrome, Edge e Safari */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  @media (max-width: 767px) {
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 5px;
+    }
+  }
+}
