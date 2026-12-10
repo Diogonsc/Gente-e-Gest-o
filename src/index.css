@@ -321,6 +321,16 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  select:focus {
+    border-color: var(--primary);
+    outline: 3px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+
+  select[aria-invalid="true"]:focus {
+    border-color: var(--destructive);
+    outline-color: color-mix(in srgb, var(--destructive) 20%, transparent);
+  }
+
   h1,
   h2,
   h3,

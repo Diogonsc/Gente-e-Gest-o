@@ -1,7 +1,7 @@
 import { Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -80,12 +80,12 @@ export function FormularioSolicitacao({ tipo, titulo }: { tipo: string; titulo: 
   if (!formulario) return null;
 
   return (
-    <Card className="max-w-3xl rounded-2xl border ring-0">
-      <CardHeader className="gap-2">
-        <CardTitle className="text-lg font-semibold">{titulo}</CardTitle>
-        <CardDescription>{formulario.descricao} Campos com * são obrigatórios.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <>
+      <DialogHeader>
+        <DialogTitle>{titulo}</DialogTitle>
+        <DialogDescription>{formulario.descricao} Campos com * são obrigatórios.</DialogDescription>
+      </DialogHeader>
+      <div className="overflow-y-auto p-5 sm:p-6">
         <form className="space-y-6" onSubmit={(event) => event.preventDefault()}>
           <Alert><Info /><AlertTitle>Envio ainda indisponível</AlertTitle><AlertDescription>Você pode conhecer os campos, mas os dados não serão salvos nem enviados. Não informe dados pessoais ou sensíveis por enquanto.</AlertDescription></Alert>
           {tipo === "ferias" && <p className="text-sm text-muted-foreground">Consulte as regras e os prazos na base de conhecimento antes de solicitar suas férias.</p>}
@@ -105,7 +105,7 @@ export function FormularioSolicitacao({ tipo, titulo }: { tipo: string; titulo: 
           </div>
           <Button type="submit" size="lg" disabled>Enviar solicitação</Button>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </>
   );
 }

@@ -19,7 +19,7 @@ const inputVariants = cva(
     "file:font-medium file:text-foreground",
 
     // Estado de foco
-    "focus-visible:ring-3",
+    "focus:ring-3",
 
     // Estado desabilitado
     "disabled:pointer-events-none",
@@ -30,34 +30,34 @@ const inputVariants = cva(
     "aria-invalid:border-destructive",
     "aria-invalid:ring-3",
     "aria-invalid:ring-destructive/20",
-    "aria-invalid:focus-visible:border-destructive",
-    "aria-invalid:focus-visible:ring-destructive/20",
+    "aria-invalid:focus:border-destructive",
+    "aria-invalid:focus:ring-destructive/20",
 
     // Tema escuro
     "dark:bg-input/30",
     "dark:disabled:bg-input/80",
     "dark:aria-invalid:border-destructive/50",
     "dark:aria-invalid:ring-destructive/40",
-    "dark:aria-invalid:focus-visible:ring-destructive/40",
+    "dark:aria-invalid:focus:ring-destructive/40",
   ],
   {
     variants: {
       variant: {
-        default: ["focus-visible:border-ring", "focus-visible:ring-ring/20"],
+        default: ["focus:border-primary", "focus:ring-primary/20"],
 
         primary: [
-          "focus-visible:border-primary",
-          "focus-visible:ring-primary/20",
+          "focus:border-primary",
+          "focus:ring-primary/20",
         ],
 
         secondary: [
-          "focus-visible:border-secondary",
-          "focus-visible:ring-secondary/20",
+          "focus:border-secondary",
+          "focus:ring-secondary/20",
         ],
 
         tertiary: [
-          "focus-visible:border-tertiary",
-          "focus-visible:ring-tertiary/20",
+          "focus:border-tertiary",
+          "focus:ring-tertiary/20",
         ],
       },
     },
